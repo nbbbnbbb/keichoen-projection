@@ -1,0 +1,32 @@
+<!doctype html><html lang="ja"><head><meta name="robots" content="noindex, nofollow, noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080d13"><title>ことばの余白 — 景聴園</title><link rel="stylesheet" href="style.css"></head><body>
+<canvas id="lines" aria-hidden="true"></canvas><div class="vignette" aria-hidden="true"></div><main id="field" aria-label="浮遊する言葉。クリックで発言を開く"></main>
+<header class="mast ui"><div class="brand"><span class="seal">景聴園</span><span class="sub">KEICHOEN<br>CONVERSATIONS IN SPACE</span></div><button id="aboutBtn" class="textbtn">この展示について</button></header>
+<div class="caption ui"><div class="eyebrow">RADIO ARCHIVE · SESSION 18</div><h1>ことばの余白</h1><p>雪舟をめぐる、ふたりの対話。</p></div>
+<nav id="topics" class="topicbar ui" aria-label="トピックで絞り込む"></nav>
+<div class="footer ui"><span id="status">言葉を読み込んでいます</span><div><button id="pauseBtn" aria-label="流れを止める">Ⅱ <span>一時停止</span></button><button id="settingsBtn">調整</button><button id="projectBtn">投影</button><button id="fullBtn">全画面</button></div></div>
+<button id="restore" hidden>操作を表示</button><div id="toast" role="status"></div>
+<dialog id="detail"><button class="close" aria-label="閉じる">×</button><div id="detailBody"></div></dialog>
+<dialog id="settings"><button class="close" aria-label="閉じる">×</button><div class="eyebrow">PROJECTION SETTINGS</div><h2>空間を調整する</h2><p class="muted">設定はこのブラウザに保存されます。</p>
+<label class="selectlabel">文字の向き<select id="writing"><option value="vertical">縦書き</option><option value="horizontal">横書き</option></select></label>
+<label class="selectlabel">動き<select id="motion"><option value="fall">上から下へ</option><option value="fall-depth">上から下へ ＋ 奥と手前へ</option><option value="floor-rise">床投影：地面から浮き上がる</option><option value="floor-fall">床投影：地面へ落ちていく</option></select></label>
+<p class="muted motion-note">床投影は、文字の拡大・縮小で地面からの浮上／地面への落下を表します。</p>
+<div class="presets"><button data-preset="night">夜の空間</button><button data-preset="paper">白い壁</button><button data-preset="gold">墨と金</button></div>
+<div class="colors"><label>背景<input id="bg" type="color"></label><label>文字<input id="fg" type="color"></label><label>強調色<input id="accent" type="color"></label></div>
+<label class="range">流れる速さ <output id="speedVal"></output><input id="speed" type="range" min="0" max="2" step="0.05"></label>
+<label class="range">文字の大きさ <output id="sizeVal"></output><input id="size" type="range" min="0.6" max="1.8" step="0.05"></label>
+<label class="range">言葉の密度 <output id="densityVal"></output><input id="density" type="range" min="10" max="42" step="1"></label>
+<label class="range">奥行き <output id="depthVal"></output><input id="depth" type="range" min="0" max="1" step="0.05"></label>
+<fieldset class="focus-settings"><legend>奥行きとピント</legend>
+<p class="muted">奥行きの値は 0 が手前、1 が奥。ピント位置の前後に、被写界深度の半分ずつが鮮明な範囲になります。</p>
+<label class="range">移動範囲：手前側 <output id="depthMinVal"></output><input id="depthMin" type="range" min="0" max="1" step="0.01"></label>
+<label class="range">移動範囲：奥側 <output id="depthMaxVal"></output><input id="depthMax" type="range" min="0" max="1" step="0.01"></label>
+<label class="range">ピントの位置 <output id="focusVal"></output><input id="focus" type="range" min="0" max="1" step="0.01"></label>
+<label class="range">被写界深度（鮮明な範囲の幅） <output id="dofVal"></output><input id="dof" type="range" min="0" max="1" step="0.01"></label>
+<label class="range">ぼけの強さ <output id="blurVal"></output><input id="blur" type="range" min="0" max="24" step="0.5"></label>
+</fieldset>
+<label class="selectlabel">書体<select id="font"><option value="serif">明朝 — 余韻</option><option value="sans">ゴシック — 明瞭</option></select></label>
+<label class="selectlabel">流す内容<select id="mode"><option value="mixed">キーワードと短い発言</option><option value="keywords">キーワード中心</option><option value="quotes">短い発言中心</option></select></label>
+<label class="check"><input id="connections" type="checkbox">同じトピックの言葉を線で結ぶ</label>
+<div class="actions"><button id="exportBtn">設定を書き出す</button><label class="button">設定を読み込む<input id="importFile" type="file" accept="application/json" hidden></label><button id="resetBtn">初期設定</button></div><p class="muted shortcut">Space：停止・再開　P：投影　F：全画面　Esc：戻る</p></dialog>
+<dialog id="about"><button class="close" aria-label="閉じる">×</button><div class="eyebrow">ABOUT THIS SPACE</div><h2>ことばの余白</h2><p>一枚の絵から、いくつもの問いが生まれる。<br>景聴園ラジオ「雪舟回」の対話を、時間の順番から少しほどき、言葉の空間として置き直しました。</p><p>流れる言葉を選ぶと、その発言と前後の文脈が開きます。下のトピックを選ぶと、ひとつの問いに沿って空間を眺められます。</p><div class="aboutnote"><strong>記録と編集について</strong><p>第18回の前編・後編、約81分の文字起こし初稿を使用しています。発言の抜粋は本文から取り出し、短いキーワードとトピック名は展示用の索引として編集しています。話者名は推定で、全編の音声照合は未実施です。解釈のための索引と発言そのものを区別して表示します。</p></div><p class="muted">資料：景聴園ラジオ 第18回<br>前編『雪舟伝説「画聖」の誕生』見てきた<br>後編 後世の雪舟評価と『四季花鳥図屏風』の謎</p><a href="https://keichoen.info/" target="_blank" rel="noopener">景聴園 公式サイト</a></dialog>
+<script src="motion.js"></script><script src="app.js" defer></script></body></html>
